@@ -24,7 +24,7 @@ input,select,textarea{width:100%;padding:14px;border:2px solid #d8dee9;border-ra
 .card:hover{transform:translateY(-4px);box-shadow:0 16px 38px #10141822}
 .pimg{width:100%;height:210px;object-fit:contain;background:#fff;border-radius:16px;border:1px solid #eef1f6;padding:8px;box-sizing:border-box}.storeBtn{display:block;text-align:center;background:#0b5cad;color:#fff;font-weight:800;padding:13px;border-radius:14px;text-decoration:none;font-size:17px}.storeBtn:hover{background:#084a8a}.cat{color:#e20015;font-weight:800;font-size:14px}.card h3{margin:0;font-size:20px;line-height:1.35;min-height:54px}.card p{margin:0;color:#334155}
 .price{font-size:36px;font-weight:900;color:#007a7f}.reg{color:#687386;text-decoration:line-through;font-size:18px}.save{background:#ffe9ec;color:#c8102e;padding:8px 12px;border-radius:99px;font-weight:900;width:fit-content}
-.store{font-weight:700}.src{font-size:13px;color:#687386;line-height:1.5}.row{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-top:auto;padding-top:8px}
+.store{font-weight:700}.src{font-size:13px;color:#687386;line-height:1.5}.row{display:grid;grid-template-columns:1fr;gap:10px;margin-top:auto;padding-top:8px}
 button,.btn{border:0;background:#ffcc00;color:#101418;padding:13px 14px;border-radius:14px;font-weight:900;cursor:pointer;text-decoration:none;display:inline-block;font-size:15px}
 button.alt{background:#101418;color:#fff}button.ghost{background:#edf1f7}
 .compare{background:#f4f7fb;border-radius:16px;padding:14px;font-size:14px;line-height:1.85}
@@ -173,9 +173,8 @@ button,a.btn,.btn{min-height:44px}
 *{box-sizing:border-box}
 @media(max-width:430px){body{font-size:16px}}
 
-/* משוב נראה לכל כפתור: מצב נוסף/במעקב, סרגל סיכום, הבלטה */
+/* משוב נראה לכל כפתור: מצב נוסף לעגלה, סרגל סיכום, הבלטה */
 button.added{background:#2e7d32!important;color:#fff!important}
-button.watching{background:#005691!important;color:#fff!important}
 button:active,.btn:active,.catBtn:active,.gcard:active{transform:scale(.97)}
 .toast{left:50%;right:auto;transform:translateX(-50%);bottom:86px;max-width:min(92vw,520px);text-align:center;font-size:17px;font-weight:900;padding:16px 22px;border:3px solid #ffcc00;box-shadow:0 14px 38px #0007}
 #summaryBar{position:fixed;bottom:0;left:0;right:0;z-index:25;background:#101418;color:#fff;display:none;align-items:center;justify-content:center;gap:14px;padding:12px 16px;border-top:4px solid #ffcc00;box-shadow:0 -8px 28px #0006;flex-wrap:wrap;text-align:center}
@@ -209,7 +208,7 @@ section>p{margin-inline:auto;text-align:center}
 .row{width:100%}
 .row button{height:56px;display:flex;align-items:center;justify-content:center;line-height:1.2}
 .catBtn{height:214px}
-.subNav{display:grid;grid-template-columns:repeat(6,minmax(0,1fr));gap:10px;max-width:1080px}
+.subNav{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:10px;max-width:1080px}
 .subNav a{height:54px;padding:0 8px;display:flex;align-items:center;justify-content:center;text-align:center;line-height:1.2}
 .gcard{display:flex;flex-direction:column;align-items:center}
 .gcard h3{flex:1}
@@ -252,15 +251,14 @@ input.bad,textarea.bad{border-color:#e20015!important;box-shadow:0 0 0 3px #e200
 #clearQuery{display:none;margin:14px auto 0;height:52px;padding:0 30px;border-radius:99px;font-size:16px;font-weight:900}
 @media(max-width:700px){.searchBox{flex-direction:column}.searchBox button{width:100%}.toolbar{grid-template-columns:repeat(2,minmax(0,1fr))}.toolbar #sort{grid-column:auto}}
 
-/* עגלה ומעקבים: ערך ברור, מסכים ייעודיים, סיכום גלוי */
-.valueGrid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:18px;margin:24px auto 30px;max-width:1120px}
+/* עגלה: ערך ברור, מסך ייעודי, סיכום גלוי */
+.valueGrid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:18px;margin:24px auto 30px;max-width:760px}
 .valueCard{background:linear-gradient(160deg,#fff8d6,#e6f2f3);border:3px solid #ffcc00;border-radius:22px;padding:22px 18px;text-align:center;display:flex;flex-direction:column;align-items:center;gap:10px;box-shadow:0 10px 28px #10141814}
 .valueCard .vicon{font-size:46px;line-height:1}.valueCard h3{margin:0;font-size:23px}.valueCard p{margin:0;font-size:16px}
 .valueCard button{width:100%;height:54px;border-radius:99px;font-size:17px;margin-top:auto}
-.watchHint{font-size:13px;color:#475569;background:#eef6ff;border-radius:12px;padding:9px 10px;line-height:1.45}
-.cartItem,.watchItem{display:grid;grid-template-columns:92px 1fr auto;gap:16px;align-items:center;background:#fff;border:1px solid #e2e8f2;border-radius:20px;padding:16px;margin:14px 0;text-align:right}
-.cartItem img,.watchItem img{width:92px;height:92px;object-fit:contain;background:#fff;border-radius:14px;border:1px solid #eef1f6;padding:6px}
-.cartItem h3,.watchItem h3{margin:0 0 6px;font-size:19px;text-align:right}.cartItem p,.watchItem p{margin:3px 0}
+.cartItem{display:grid;grid-template-columns:92px 1fr auto;gap:16px;align-items:center;background:#fff;border:1px solid #e2e8f2;border-radius:20px;padding:16px;margin:14px 0;text-align:right}
+.cartItem img{width:92px;height:92px;object-fit:contain;background:#fff;border-radius:14px;border:1px solid #eef1f6;padding:6px}
+.cartItem h3{margin:0 0 6px;font-size:19px;text-align:right}.cartItem p{margin:3px 0}
 .qty{display:inline-flex;align-items:center;gap:10px;margin-top:8px}.qty button{width:44px;height:44px;border-radius:50%;font-size:22px;padding:0;display:grid;place-items:center}.qty b{min-width:34px;text-align:center;font-size:19px}
 .lineTotal{font-size:22px;font-weight:900;color:#007a7f;white-space:nowrap}
 .totals{max-width:620px;margin:22px auto;background:#101418;color:#fff;border:3px solid #ffcc00;border-radius:22px;padding:22px;text-align:center}
@@ -269,13 +267,10 @@ input.bad,textarea.bad{border-color:#e20015!important;box-shadow:0 0 0 3px #e200
 .sendGrid{display:grid;grid-template-columns:1fr 1fr;gap:14px;width:100%}
 .sendBtn{min-height:62px;border-radius:99px;display:flex;align-items:center;justify-content:center;gap:10px;font-size:18px;font-weight:900;text-decoration:none;color:#fff;padding:12px}
 .sendBtn.wa{background:#1faa55}.sendBtn.mail{background:#005691}
-.dropBanner{display:none;background:#e7f8ee;border:3px solid #2e7d32;color:#14532d;border-radius:18px;padding:16px;font-size:18px;font-weight:900;text-align:center;margin:16px auto;max-width:760px}
-.dropBanner.show{display:block}.dropTag{display:inline-block;background:#2e7d32;color:#fff;border-radius:99px;padding:6px 14px;font-weight:900}
-.sameTag{display:inline-block;background:#e6f2f3;color:#005691;border-radius:99px;padding:6px 14px;font-weight:900}
 .emptyBox{text-align:center;padding:22px}.emptyBox button{height:54px;border-radius:99px;padding:0 30px;font-size:17px}
 #summaryBar{display:flex}
-@media(max-width:700px){.subNav{grid-template-columns:repeat(2,minmax(0,1fr))}.subNav a:last-child{grid-column:auto}.toast{bottom:158px}}
-@media(max-width:860px){.valueGrid{grid-template-columns:1fr}.cartItem,.watchItem{grid-template-columns:72px 1fr}.cartItem img,.watchItem img{width:72px;height:72px}.lineTotal{grid-column:2}.sendGrid{grid-template-columns:1fr}}
+@media(max-width:700px){.subNav{grid-template-columns:repeat(2,minmax(0,1fr))}.subNav a:last-child{grid-column:1/-1}.toast{bottom:158px}}
+@media(max-width:860px){.valueGrid{grid-template-columns:1fr}.cartItem{grid-template-columns:72px 1fr}.cartItem img{width:72px;height:72px}.lineTotal{grid-column:2}.sendGrid{grid-template-columns:1fr}}
 </style></head><body>
 <div class="hero">
 <div class="brandBig">כל <span>מחיר</span> כלי</div>
@@ -283,20 +278,19 @@ input.bad,textarea.bad{border-color:#e20015!important;box-shadow:0 0 0 3px #e200
 <p class="lead">בוחרים קטגוריה, נכנסים למבצעים.</p>
 <form class="searchBox" onsubmit="return openSearch()"><input id="q" aria-label="חיפוש כלי" placeholder="חיפוש: מקיטה, מסור, אימפקט..."><button type="submit">חיפוש</button></form>
 <div class="catGrid" id="categories" role="group" aria-label="בחירת קטגוריה"></div>
-<nav class="subNav" aria-label="ניווט"><a href="#categories" onclick="backHome();return false">קטגוריות</a><a href="#how" onclick="return goTo('how')">איך זה עובד</a><a href="#community" onclick="return goTo('community')">קהילה וסרטונים</a><a href="#stores" onclick="return goTo('stores')">חנויות ויבואנים</a><a href="#cart" onclick="return goTo('cart')">🛒 העגלה שלי</a><a href="#watch" onclick="return goTo('watch')">🔔 המעקבים שלי</a></nav>
+<nav class="subNav" aria-label="ניווט"><a href="#categories" onclick="backHome();return false">קטגוריות</a><a href="#how" onclick="return goTo('how')">איך זה עובד</a><a href="#community" onclick="return goTo('community')">קהילה וסרטונים</a><a href="#stores" onclick="return goTo('stores')">חנויות ויבואנים</a><a href="#cart" onclick="return goTo('cart')">🛒 העגלה שלי</a></nav>
 </div>
 
-<section id="home"><h2>העגלה והמעקבים עובדים בשבילכם</h2>
+<section id="home"><h2>העגלה עובדת בשבילכם</h2>
 <div class="valueGrid">
 <div class="valueCard"><div class="vicon">🛒</div><h3>עגלת קניות</h3><p>מרכזים כמה כלים במקום אחד, בוחרים כמות, רואים חיסכון כולל וסך לתשלום, ושולחים הזמנה אחת מסודרת.</p><button type="button" onclick="goCart()">🛒 לעגלת הקניות שלי</button></div>
-<div class="valueCard"><div class="vicon">🔔</div><h3>מעקב מחיר</h3><p>שומרים כלי שמעניין אתכם, והאתר משווה בכל כניסה את המחיר הנוכחי למחיר בעת ההוספה ומסמן ירידת מחיר.</p><button type="button" onclick="goWatch()">🔔 למעקבים שלי</button></div>
-<div class="valueCard"><div class="vicon">📍</div><h3>איפה רואים הכול</h3><p>העגלה והמעקבים מחכים בתפריט העליון ובסרגל הקבוע בתחתית המסך, עם מונה וסכום שמתעדכנים מיד.</p><button type="button" onclick="openCategory('')">לכל המבצעים</button></div>
+<div class="valueCard"><div class="vicon">📍</div><h3>איפה רואים הכול</h3><p>העגלה מחכה בתפריט העליון ובסרגל הקבוע בתחתית המסך, עם מונה וסכום שמתעדכנים מיד.</p><button type="button" onclick="openCategory('')">לכל המבצעים</button></div>
 </div>
 <h2>הצצה לכלים</h2>
 <div class="gallery" id="gallery"></div></section>
 
 <section id="deals"><div class="dealHead"><h2 id="dealTitle">המבצעים</h2><button class="alt" type="button" onclick="backHome()">← חזרה לקטגוריות</button></div>
-<p id="dealIntro">19 כלים עם המחיר הטוב ביותר שמצאנו, החיסכון והחנות. נבדק 27.12.2026. סננו לפי מותג, מיינו, והוסיפו לעגלה או למעקב מחיר.</p>
+<p id="dealIntro">19 כלים עם המחיר הטוב ביותר שמצאנו, החיסכון והחנות. נבדק 27.12.2026. סננו לפי מותג, מיינו, והוסיפו לעגלה.</p>
 <button id="clearQuery" type="button" onclick="clearFilters()">הצגת כל הכלים בקטגוריה</button>
 <div class="toolbar"><select id="brand" aria-label="סינון לפי מותג"><option value="">כל המותגים</option></select>
 <select id="sort" aria-label="מיון מבצעים"><option value="save">מיון: חיסכון גבוה</option><option value="low">מחיר נמוך</option><option value="high">מחיר גבוה</option></select></div>
@@ -307,7 +301,7 @@ input.bad,textarea.bad{border-color:#e20015!important;box-shadow:0 0 0 3px #e200
 <div class="step makita"><div class="num">1</div><div class="sicon">🔍</div><h3>סורקים</h3><p>חנויות, מבצעים ויבואנים, כל הזמן.</p></div>
 <div class="step bosch"><div class="num">2</div><div class="sicon">⚖️</div><h3>משווים</h3><p>אותו דגם, זה מול זה, עם מקור ותאריך.</p></div>
 <div class="step dewalt"><div class="num">3</div><div class="sicon">🛒</div><h3>מזמינים חכם</h3><p>מוסיפים לעגלה, רואים סך וחיסכון, שולחים הזמנה, והחנות מאשרת מחיר ומלאי.</p></div>
-</div><p class="launch">המחירים מתעדכנים בבדיקות קבועות ומדיווחי חנויות, וכל חנות שמצטרפת מוסיפה מבצעים והתראות מחיר אישיות.</p><p class="cta"><a class="btn big" href="#categories" onclick="backHome();return false">בוחרים קטגוריה ורואים מבצעים</a></p></div></section>
+</div><p class="launch">המחירים מתעדכנים בבדיקות קבועות ומדיווחי חנויות, וכל חנות שמצטרפת מוסיפה מבצעים חדשים להשוואה.</p><p class="cta"><a class="btn big" href="#categories" onclick="backHome();return false">בוחרים קטגוריה ורואים מבצעים</a></p></div></section>
 
 <section><h2>כדאי למוכרים. כדאי לקונים. באותה עסקה.</h2><div class="cols">
 <div class="mini"><div class="micon">🏆</div><h3>לקונים: מחיר מנצח</h3><p>תחרות בין חנויות מורידה מחיר. רואים הכול, מקבלים אישור מחיר ומלאי, עם אחריות החנות.</p></div>
@@ -364,14 +358,9 @@ input.bad,textarea.bad{border-color:#e20015!important;box-shadow:0 0 0 3px #e200
 <div class="sendGrid"><a class="sendBtn wa" id="orderWa" href="https://wa.me/?text=%D7%A9%D7%9C%D7%95%D7%9D" target="_blank" rel="noopener" onclick="return validateForm('order')" aria-label="שליחת הזמנה בוואטסאפ">✆ שליחת הזמנה בוואטסאפ</a><a class="sendBtn mail" id="orderMail" href="mailto:?subject=%D7%94%D7%96%D7%9E%D7%A0%D7%94" onclick="return validateForm('order')" aria-label="שליחת הזמנה במייל">✉ שליחת הזמנה במייל</a></div>
 <p>ההודעה נבנית מהעגלה ומהפרטים שמילאתם, כולל כמות, חיסכון, עמלה וסך לתשלום. אתם בוחרים את הנמען בוואטסאפ או במייל.</p></form>
 </div></section>
-<section id="watch"><h2>🔔 המעקבים שלי</h2><div class="cartbox">
-<p>מעקב מחיר שומר כאן כל כלי שמעניין אתכם, עם המחיר בעת ההוספה והמחיר הנוכחי באתר. בכל כניסה לאתר המעקב מתעדכן ומסמן ירידת מחיר, כדי שתקנו ברגע המשתלם. המעקב נשמר במכשיר הזה, ומתעדכן כשנכנסים לאתר.</p>
-<div class="dropBanner" id="dropBanner" role="status"></div>
-<div id="watchList"></div>
-</div></section>
 <footer>כל מחיר כלי · המחירים נבדקו ממקורות ציבוריים בתאריך המופיע בכל כרטיס, והחנות מאשרת מחיר סופי ומלאי לפני תשלום. התשלום נסגר מול החנות או באמצעי תשלום מאושר, עם חשבונית.</footer>
 <div class="toast" id="toast" role="status" aria-live="polite"></div>
-<div id="summaryBar"><b id="summaryText"></b><button type="button" onclick="goCart()">🛒 לעגלה</button><button type="button" onclick="goWatch()">🔔 למעקבים</button></div>
+<div id="summaryBar"><b id="summaryText"></b><button type="button" onclick="goCart()">🛒 לעגלה</button></div>
 <script>
 const DATE="27.12.2026";
 const P=[
@@ -395,23 +384,17 @@ const P=[
 {n:"מברגה מקדחה Black & Decker BCDDD18N 18V, גוף",b:"בלאק אנד דקר",c:"מקדחות",i:"🔩",p:519,r:569,s:"Digisire, יבנה",d:"גוף לעבודה עם סוללות 18V, חדש בסריקה",u:"https://digisire.co.il/product/%d7%9e%d7%91%d7%a8%d7%92%d7%aa-%d7%9e%d7%a7%d7%93%d7%97%d7%94-%d7%a0%d7%98%d7%a2%d7%a0%d7%aa-18v-%d7%9c%d7%9c%d7%90-%d7%a1%d7%95%d7%9c%d7%9c%d7%94-%d7%95%d7%9e%d7%98%d7%a2%d7%9f-black/",img:"https://digisire.co.il/wp-content/uploads/2026/11/bd-474662-1.jpg"},
 {n:"סט 4 כלי Milwaukee M18 דור 4, שתי סוללות 5Ah ומטען מהיר",b:"מילווקי",c:"סטים",i:"🧰",p:4199,r:4199,s:"שיווק שלו, קרית ביאליק",d:"משחזת, פטישון, אימפקט ומקדחה בתיק, חדש בסריקה",u:"https://www.shivukshalev.co.il/product/%d7%a1%d7%98-4-%d7%9b%d7%9c%d7%99%d7%9d-%d7%93%d7%91%d7%9c%d7%99%d7%9f-%d7%91%d7%aa%d7%99%d7%a7-%d7%93%d7%95%d7%a8-4-2-%d7%a1%d7%95%d7%9c%d7%9c%d7%95%d7%aa-5ah-%d7%9e%d7%98%d7%a2%d7%9f-%d7%9e/",img:"https://www.shazartech.co.il/wp-content/uploads/2026/08/4933471152-47.jpg"},
 ];
-let cartQty={},watchMap={};
+let cartQty={};
 try{
  const v2=JSON.parse(localStorage.getItem('mechirCartV2')||'null');
  if(v2&&typeof v2==='object')Object.entries(v2).forEach(([k,q])=>{let i=+k;if(P[i]&&Number.isInteger(q)&&q>0)cartQty[i]=Math.min(q,99)});
  else[...new Set(JSON.parse(localStorage.getItem('mechirCart')||'[]'))].forEach(i=>{if(P[i])cartQty[i]=1});
- const w2=JSON.parse(localStorage.getItem('mechirWatchV2')||'null');
- if(w2&&typeof w2==='object')Object.entries(w2).forEach(([k,v])=>{let i=+k;if(P[i]&&v&&+v.price>0)watchMap[i]={price:+v.price}});
- else[...new Set(JSON.parse(localStorage.getItem('mechirWatch')||'[]'))].forEach(i=>{if(P[i])watchMap[i]={price:P[i].p}});
 }catch(e){}
 function saveState(){try{
  localStorage.setItem('mechirCartV2',JSON.stringify(cartQty));
  localStorage.setItem('mechirCart',JSON.stringify(Object.keys(cartQty).map(Number)));
- localStorage.setItem('mechirWatchV2',JSON.stringify(watchMap));
- localStorage.setItem('mechirWatch',JSON.stringify(Object.keys(watchMap).map(Number)));
 }catch(e){}}
 function cartItems(){return Object.entries(cartQty).map(([k,q])=>({i:+k,x:P[+k],q})).filter(o=>o.x&&o.q>0)}
-function watchItems(){return Object.entries(watchMap).map(([k,v])=>({i:+k,x:P[+k],price:v.price})).filter(o=>o.x)}
 function cartCount(){return cartItems().reduce((a,o)=>a+o.q,0)}
 function cartSubtotal(){return cartItems().reduce((a,o)=>a+o.x.p*o.q,0)}
 function cartSavings(){return cartItems().reduce((a,o)=>a+Math.max(0,o.x.r-o.x.p)*o.q,0)}
@@ -433,8 +416,7 @@ function render(){
  <div class="compare"><b>ההצעה המובילה</b><br>🏆 ${x.s}: <b>${money(x.p)}</b>${sv?`<br>מחיר רגיל באותה חנות: ${money(x.r)}`:""}<br>החנות מאשרת מלאי ומשלוח לפני תשלום</div>
  <div class="src">מקור: אתר החנות (${x.s}) · נבדק ${DATE}</div>
  <a class="storeBtn" href="${x.u}" target="_blank" rel="noopener">לפרטי הכלי בחנות ↗</a>
- <div class="row"><button type="button" data-add="${i}" aria-pressed="${!!cartQty[i]}" class="${cartQty[i]?'added':''}" onclick="add(${i})">${cartQty[i]?'בעגלה ✓ · כמות '+cartQty[i]:'🛒 הוספה לעגלה'}</button><button type="button" data-watch="${i}" aria-pressed="${!!watchMap[i]}" class="${watchMap[i]?'watching':'ghost'}" onclick="watchIt(${i})">${watchMap[i]?'במעקב מחיר ✓':'🔔 מעקב מחיר'}</button></div>
- <div class="watchHint">🔔 מעקב מחיר שומר את הכלי ב«המעקבים שלי» ומסמן בכניסה לאתר אם המחיר ירד מהמחיר בעת ההוספה.</div></article>`}).join("")||`<p>נסו מותג אחר, ותמצאו כלים נוספים. <button type="button" onclick="clearFilters()">הצגת כל הכלים בקטגוריה</button></p>`;
+ <div class="row"><button type="button" data-add="${i}" aria-pressed="${!!cartQty[i]}" class="${cartQty[i]?'added':''}" onclick="add(${i})">${cartQty[i]?'בעגלה ✓ · כמות '+cartQty[i]:'🛒 הוספה לעגלה'}</button></div></article>`}).join("")||`<p>נסו מותג אחר, ותמצאו כלים נוספים. <button type="button" onclick="clearFilters()">הצגת כל הכלים בקטגוריה</button></p>`;
 }
 function imgFallback(el){
  if(!el.dataset.proxy&&/^https?:/.test(el.src)){el.dataset.proxy="1";el.src="https://images.weserv.nl/?url="+encodeURIComponent(el.src);return}
@@ -446,31 +428,21 @@ function syncButtons(){
   b.classList.toggle('added',q>0);b.setAttribute('aria-pressed',q>0);
   let suffix=b.dataset.label.includes('·')?' · '+b.dataset.label.split('·').slice(1).join('·').trim():'';
   b.textContent=q?('בעגלה ✓ · כמות '+q+suffix):b.dataset.label});
- document.querySelectorAll('[data-watch]').forEach(b=>{let i=+b.dataset.watch,on=!!watchMap[i];
-  b.classList.toggle('watching',on);b.classList.toggle('ghost',!on);b.setAttribute('aria-pressed',on);
-  b.textContent=on?'במעקב מחיר ✓':'🔔 מעקב מחיר'});
  let bar=document.getElementById('summaryBar');
  bar.classList.add('show');
- document.getElementById('summaryText').textContent='🛒 העגלה שלי: '+cartCount()+' כלים · '+money(cartGrand())+' · 🔔 מעקבים: '+watchItems().length;
+ document.getElementById('summaryText').textContent='🛒 העגלה שלי: '+cartCount()+' כלים · '+money(cartGrand());
  document.body.style.paddingBottom='92px';
 }
 function flashEl(el){if(!el)return;el.classList.remove('flash');void el.offsetWidth;el.classList.add('flash')}
 function goTo(id){let el=document.getElementById(id);if(!el)return true;el.scrollIntoView({behavior:'smooth'});flashEl(el);return false}
 function goCart(){let c=document.getElementById('cart');c.scrollIntoView({behavior:'smooth'});let box=c.querySelector('.cartbox');box.classList.remove('flash');void box.offsetWidth;box.classList.add('flash')}
-function goWatch(){let c=document.getElementById('watch');c.scrollIntoView({behavior:'smooth'});let box=c.querySelector('.cartbox');box.classList.remove('flash');void box.offsetWidth;box.classList.add('flash')}
 function flashSummary(){flashEl(document.getElementById('summaryBar'))}
 function add(i){
  cartQty[i]=Math.min(99,(cartQty[i]||0)+1);saveState();drawCart();render();
  toast('נוסף לעגלה ✓ '+P[i].n+' · כמות '+cartQty[i]+' · סך העגלה '+money(cartGrand()));flashSummary();
 }
-function watchIt(i){
- if(watchMap[i]){delete watchMap[i];saveState();drawCart();render();toast('המעקב בוטל: '+P[i].n);flashSummary();return}
- watchMap[i]={price:P[i].p};saveState();drawCart();render();
- toast('במעקב מחיר ✓ '+P[i].n+' · '+money(P[i].p)+' · רואים אותו ב«המעקבים שלי»');flashSummary();
-}
 function changeQty(i,d){let q=(cartQty[i]||0)+d;if(q<=0)delete cartQty[i];else cartQty[i]=Math.min(99,q);saveState();drawCart();render();toast(q>0?'הכמות עודכנה ✓ '+P[i].n+' · כמות '+cartQty[i]:'הוסר מהעגלה: '+P[i].n);flashSummary()}
 function removeCart(i){let x=P[i];delete cartQty[i];saveState();drawCart();render();toast('הוסר מהעגלה: '+x.n);flashSummary()}
-function removeWatch(i){let x=P[i];delete watchMap[i];saveState();drawCart();render();toast('המעקב בוטל: '+x.n);flashSummary()}
 function drawCart(){
  let items=cartItems();
  cartList.innerHTML=items.length?items.map(o=>`<div class="cartItem"><img src="${o.x.img}" alt="${o.x.n}" loading="lazy" referrerpolicy="no-referrer" onerror="imgFallback(this)"><div><h3>${o.x.n}</h3><p>${o.x.s} · מחיר ליחידה <b>${money(o.x.p)}</b>${o.x.r>o.x.p?' · מחיר רגיל <span class="reg">'+money(o.x.r)+'</span> · חיסכון ליחידה '+money(o.x.r-o.x.p):''}</p><div class="qty"><button type="button" aria-label="הפחתת כמות" onclick="changeQty(${o.i},-1)">−</button><b>${o.q}</b><button type="button" aria-label="הוספת כמות" onclick="changeQty(${o.i},1)">+</button><button type="button" class="ghost" onclick="removeCart(${o.i})">הסרה מהעגלה</button></div></div><div class="lineTotal">${money(o.x.p*o.q)}</div></div>`).join("")
@@ -479,12 +451,6 @@ function drawCart(){
  savings.textContent=money(cartSavings());
  commission.textContent=money(cartCommission());
  total.textContent=money(cartGrand());
- let wi=watchItems(),drops=wi.filter(o=>o.x.p<o.price);
- let banner=document.getElementById('dropBanner');
- if(drops.length){banner.className='dropBanner show';banner.textContent='🎉 המחיר ירד: '+drops.map(o=>o.x.n+' · מ־'+money(o.price)+' ל־'+money(o.x.p)+' · חיסכון נוסף '+money(o.price-o.x.p)).join(' | ')}
- else{banner.className='dropBanner';banner.textContent=''}
- watchList.innerHTML=wi.length?wi.map(o=>{let diff=o.price-o.x.p;return `<div class="watchItem"><img src="${o.x.img}" alt="${o.x.n}" loading="lazy" referrerpolicy="no-referrer" onerror="imgFallback(this)"><div><h3>${o.x.n}</h3><p>מחיר בעת ההוספה למעקב: <b>${money(o.price)}</b> · מחיר נוכחי באתר: <b>${money(o.x.p)}</b> · ${o.x.s}</p><p>${diff>0?'<span class="dropTag">🎉 המחיר ירד ב־'+money(diff)+'</span>':diff<0?'<span class="sameTag">המחיר הנוכחי גבוה ב־'+money(-diff)+' מהמחיר בעת ההוספה</span>':'<span class="sameTag">המחיר נשאר זהה, והמעקב ממשיך לבדוק בכל כניסה</span>'}</p></div><div><button type="button" onclick="add(${o.i})">🛒 הוספה לעגלה</button><br><br><button type="button" class="ghost" onclick="removeWatch(${o.i})">הסרה ממעקב</button></div></div>`}).join("")
-  :`<div class="emptyBox"><p>המעקבים מחכים לכלי הראשון שמעניין אתכם. לוחצים «מעקב מחיר» על כלי, והוא נשמר כאן עם המחיר בעת ההוספה.</p><button type="button" onclick="openCategory('')">לכל המבצעים</button></div>`;
  links();syncButtons();
 }
 function links(){
@@ -526,7 +492,6 @@ function submitForm(kind){
  return false;
 }
 render();drawCart();
-{let drops=watchItems().filter(o=>o.x.p<o.price);if(drops.length)setTimeout(()=>toast('🎉 המחיר ירד ב«המעקבים שלי»: '+drops.map(o=>o.x.n+' · עכשיו '+money(o.x.p)).join(' | ')),600)}
 const CATCOLORS={"מברגות":"#00838a","מקדחות":"#005691","מסורים":"#e20015","פטישונים":"#101418","משחזות":"#d84315","סטים":"#2e7d32"};
 function cats(){return [...new Set(P.map(x=>x.c))]}
 function renderCategories(){
@@ -540,7 +505,7 @@ function renderGallery(){
 function openCategory(c){
  currentCat=c; currentQuery=""; brand.value="";
  let n=c?P.filter(x=>x.c===c).length:P.length;
- document.getElementById('dealIntro').textContent=n+" "+(n===1?"כלי":"כלים")+" עם המחיר הטוב ביותר שמצאנו, החיסכון והחנות. נבדק "+DATE+". סננו לפי מותג, מיינו, והוסיפו לעגלה או למעקב מחיר.";
+ document.getElementById('dealIntro').textContent=n+" "+(n===1?"כלי":"כלים")+" עם המחיר הטוב ביותר שמצאנו, החיסכון והחנות. נבדק "+DATE+". סננו לפי מותג, מיינו, והוסיפו לעגלה.";
  document.getElementById('home').style.display='none';
  document.getElementById('deals').style.display='block';
  document.getElementById('dealTitle').textContent=c?("מבצעי "+c):"כל המבצעים";
