@@ -101,9 +101,6 @@ html,body{overflow-x:hidden}iframe{max-width:100%}
 .gcard span{font-weight:800}
 #deals{display:none}
 .dealHead{display:flex;flex-wrap:wrap;gap:14px;align-items:center;justify-content:space-between}
-.chips{display:flex;flex-wrap:wrap;gap:10px;margin:18px 0}
-.chip{border-radius:99px;padding:10px 18px;color:#fff;font-weight:900;cursor:pointer;border:3px solid transparent}
-.chip.on{border-color:#101418}
 @media(max-width:860px){.gallery{grid-template-columns:repeat(2,minmax(0,1fr))}.catGrid{grid-template-columns:repeat(2,minmax(0,1fr))}}
 @media(max-width:560px){.gallery{gap:12px}.gcard{padding:12px}.gcard img{height:140px}.gcard h3{font-size:15px}.catBtn{font-size:19px;padding:14px 10px}.catBtn img{height:90px}}
 
@@ -179,7 +176,7 @@ button,a.btn,.btn{min-height:44px}
 /* משוב נראה לכל כפתור: מצב נוסף/במעקב, סרגל סיכום, הבלטה */
 button.added{background:#2e7d32!important;color:#fff!important}
 button.watching{background:#005691!important;color:#fff!important}
-button:active,.btn:active,.chip:active,.catBtn:active,.gcard:active{transform:scale(.97)}
+button:active,.btn:active,.catBtn:active,.gcard:active{transform:scale(.97)}
 .toast{left:50%;right:auto;transform:translateX(-50%);bottom:86px;max-width:min(92vw,520px);text-align:center;font-size:17px;font-weight:900;padding:16px 22px;border:3px solid #ffcc00;box-shadow:0 14px 38px #0007}
 #summaryBar{position:fixed;bottom:0;left:0;right:0;z-index:25;background:#101418;color:#fff;display:none;align-items:center;justify-content:center;gap:14px;padding:12px 16px;border-top:4px solid #ffcc00;box-shadow:0 -8px 28px #0006;flex-wrap:wrap;text-align:center}
 #summaryBar.show{display:flex}
@@ -200,8 +197,6 @@ section>p{margin-inline:auto;text-align:center}
 .dealHead h2{font-size:clamp(34px,6vw,52px);line-height:1.1;margin:0;padding-bottom:14px;border-bottom:5px solid;border-image:linear-gradient(90deg,#ffcc00,#00838a,#005691,#e20015) 1;width:100%}
 .dealHead button{width:min(320px,100%);height:54px;font-size:17px;border-radius:99px}
 #dealIntro{text-align:center;margin:16px auto 4px;max-width:780px}
-.chips{display:flex;flex-wrap:wrap;justify-content:center;gap:10px;margin:20px auto 4px;max-width:980px}
-.chip{flex:0 1 calc((100% - 60px)/7);height:54px;padding:0 6px;display:flex;align-items:center;justify-content:center;text-align:center;font-size:16px;line-height:1.15}
 .toolbar{grid-template-columns:repeat(4,minmax(0,1fr));gap:12px;margin:20px 0 22px;padding:16px}
 .toolbar input,.toolbar select{height:56px;padding:0 14px;text-align:center;font-weight:700}
 .grid{display:flex;flex-wrap:wrap;justify-content:center;align-items:stretch;gap:22px}
@@ -226,7 +221,7 @@ form h3{margin:0 0 6px;text-align:center}
 .icons{justify-content:center}
 .cartbox{text-align:center}
 #cartList>div{display:flex;flex-wrap:wrap;justify-content:center;align-items:center;gap:8px;margin:10px 0}
-@media(max-width:1150px){.grid>.card{flex-basis:calc((100% - 44px)/3)}.chip{flex-basis:calc((100% - 30px)/4)}}
+@media(max-width:1150px){.grid>.card{flex-basis:calc((100% - 44px)/3)}}
 @media(max-width:860px){.grid>.card{flex-basis:calc((100% - 18px)/2)}}
 @media(max-width:700px){
  body{padding:10px 8px 0}
@@ -236,8 +231,6 @@ form h3{margin:0 0 6px;text-align:center}
  .catBtn{height:176px}
  .subNav{grid-template-columns:repeat(2,minmax(0,1fr))}
  .subNav a:last-child{grid-column:1/-1}
- .chips{gap:10px}
- .chip{flex-basis:calc((100% - 20px)/3);height:52px;font-size:15px}
  .toolbar{grid-template-columns:repeat(2,minmax(0,1fr));gap:10px;padding:12px}
  .toolbar input{grid-column:1/-1}
  .toolbar #sort{grid-column:1/-1}
@@ -247,15 +240,23 @@ form h3{margin:0 0 6px;text-align:center}
  .row{grid-template-columns:1fr}
  .dealHead h2{font-size:36px}
 }
-@media(max-width:380px){.chip{font-size:13.5px}.grid>.card{padding:12px 8px}}
+@media(max-width:380px){.grid>.card{padding:12px 8px}}
 /* QA 27.12: ולידציה נראית ומונה תוצאות */
 input.bad,textarea.bad{border-color:#e20015!important;box-shadow:0 0 0 3px #e2001533}
 #resultCount{text-align:center;font-weight:900;font-size:17px;color:#005691;margin:0 0 18px}
+/* חיפוש יחיד במסך הבית, מסך קטגוריה נקי: מותג ומיון בלבד */
+.searchBox{display:flex;gap:10px;justify-content:center;align-items:stretch;max-width:760px;margin:26px auto 0}
+.searchBox input{flex:1;height:58px;border-radius:99px;border:3px solid #ffcc00;padding:0 22px;font-size:18px;font-weight:700;text-align:center;min-width:0}
+.searchBox button{height:58px;padding:0 34px;border-radius:99px;background:#ffcc00;color:#101418;font-size:18px;font-weight:900;white-space:nowrap}
+.toolbar{grid-template-columns:repeat(2,minmax(0,1fr));max-width:760px;margin-inline:auto}
+#clearQuery{display:none;margin:14px auto 0;height:52px;padding:0 30px;border-radius:99px;font-size:16px;font-weight:900}
+@media(max-width:700px){.searchBox{flex-direction:column}.searchBox button{width:100%}.toolbar{grid-template-columns:repeat(2,minmax(0,1fr))}.toolbar #sort{grid-column:auto}}
 </style></head><body>
 <div class="hero">
 <div class="brandBig">כל <span>מחיר</span> כלי</div>
 <h1>הכלים <span class="w2">המובילים</span> <span class="w3">בעולם</span></h1>
 <p class="lead">בוחרים קטגוריה, נכנסים למבצעים.</p>
+<form class="searchBox" onsubmit="return openSearch()"><input id="q" aria-label="חיפוש כלי" placeholder="חיפוש: מקיטה, מסור, אימפקט..."><button type="submit">חיפוש</button></form>
 <div class="catGrid" id="categories" role="group" aria-label="בחירת קטגוריה"></div>
 <nav class="subNav" aria-label="ניווט"><a href="#categories" onclick="backHome();return false">קטגוריות</a><a href="#how" onclick="return goTo('how')">איך זה עובד</a><a href="#community" onclick="return goTo('community')">קהילה וסרטונים</a><a href="#stores" onclick="return goTo('stores')">חנויות ויבואנים</a><a href="#cart" onclick="return goTo('cart')">הבקשה שלי</a></nav>
 </div>
@@ -264,11 +265,9 @@ input.bad,textarea.bad{border-color:#e20015!important;box-shadow:0 0 0 3px #e200
 <div class="gallery" id="gallery"></div></section>
 
 <section id="deals"><div class="dealHead"><h2 id="dealTitle">המבצעים</h2><button class="alt" type="button" onclick="backHome()">← חזרה לקטגוריות</button></div>
-<p id="dealIntro">19 כלים עם המחיר הטוב ביותר שמצאנו, החיסכון והחנות. נבדק 27.12.2026. חפשו, סננו לפי מותג, והוסיפו לבקשה.</p>
-<div class="chips" id="chips"></div>
-<div class="toolbar"><input id="q" aria-label="חיפוש כלי" placeholder="חיפוש: מקיטה, מסור, אימפקט...">
-<select id="cat" aria-label="סינון לפי קטגוריה"><option value="">כל הקטגוריות</option></select>
-<select id="brand" aria-label="סינון לפי מותג"><option value="">כל המותגים</option></select>
+<p id="dealIntro">19 כלים עם המחיר הטוב ביותר שמצאנו, החיסכון והחנות. נבדק 27.12.2026. סננו לפי מותג, מיינו, והוסיפו לבקשה.</p>
+<button id="clearQuery" type="button" onclick="clearFilters()">הצגת כל הכלים בקטגוריה</button>
+<div class="toolbar"><select id="brand" aria-label="סינון לפי מותג"><option value="">כל המותגים</option></select>
 <select id="sort" aria-label="מיון מבצעים"><option value="save">מיון: חיסכון גבוה</option><option value="low">מחיר נמוך</option><option value="high">מחיר גבוה</option></select></div>
 <p id="resultCount" aria-live="polite"></p><div class="grid" id="grid"></div></section>
 
@@ -358,21 +357,22 @@ let cart=[],watch=[];
 try{const loadIdx=k=>[...new Set(JSON.parse(localStorage.getItem(k)||'[]'))].filter(i=>Number.isInteger(i)&&P[i]).map(i=>P[i]);cart=loadIdx('mechirCart');watch=loadIdx('mechirWatch')}catch(e){}
 function saveState(){try{localStorage.setItem('mechirCart',JSON.stringify(cart.map(x=>P.indexOf(x))));localStorage.setItem('mechirWatch',JSON.stringify(watch.map(x=>P.indexOf(x))))}catch(e){}}
 const grid=document.getElementById('grid');
-[...new Set(P.map(x=>x.c))].forEach(c=>cat.innerHTML+=`<option>${c}</option>`);
+let currentCat="",currentQuery="";
 [...new Set(P.map(x=>x.b))].forEach(b=>brand.innerHTML+=`<option>${b}</option>`);
 function money(v){return "₪"+v.toLocaleString('he-IL')}
 function render(){
- let needle=q.value.trim().toLowerCase();
- let list=P.filter(x=>(x.n+" "+x.b+" "+x.c+" "+x.d+" "+x.s).toLowerCase().includes(needle)&&(!cat.value||x.c===cat.value)&&(!brand.value||x.b===brand.value));
+ let needle=currentQuery.trim().toLowerCase();
+ let list=P.filter(x=>(x.n+" "+x.b+" "+x.c+" "+x.d+" "+x.s).toLowerCase().includes(needle)&&(!currentCat||x.c===currentCat)&&(!brand.value||x.b===brand.value));
  list.sort((a,b)=>sort.value==="low"?a.p-b.p:sort.value==="high"?b.p-a.p:(b.r-b.p)-(a.r-a.p));
- document.getElementById('resultCount').textContent='מציגים '+list.length+' '+(list.length===1?'כלי':'כלים')+(cat.value?' בקטגוריית '+cat.value:' בכל הקטגוריות')+(brand.value?' · מותג '+brand.value:'')+(needle?' · חיפוש: '+q.value.trim():'');
+ document.getElementById('resultCount').textContent='מציגים '+list.length+' '+(list.length===1?'כלי':'כלים')+(currentCat?' בקטגוריית '+currentCat:' בכל הקטגוריות')+(brand.value?' · מותג '+brand.value:'')+(needle?' · חיפוש: '+currentQuery.trim():'');
+ document.getElementById('clearQuery').style.display=currentQuery?'block':'none';
  grid.innerHTML=list.map(x=>{let i=P.indexOf(x),sv=x.r-x.p,pc=x.r?Math.round(sv/x.r*100):0;return `<article class="card"><a href="${x.u}" target="_blank" rel="noopener"><img class="pimg" src="${x.img}" alt="${x.n}" loading="lazy" referrerpolicy="no-referrer" onerror="imgFallback(this)"></a><div class="cat">${x.c} · ${x.b}</div><h3>${x.n}</h3><p>${x.d}</p>
  <div><span class="price">${money(x.p)}</span> ${sv?`<span class="reg">${money(x.r)}</span>`:""}</div>
  ${sv?`<div class="save">חיסכון ${money(sv)} · ${pc}%</div>`:`<div class="save">המחיר הטוב ביותר שמצאנו</div>`}
  <div class="compare"><b>ההצעה המובילה</b><br>🏆 ${x.s}: <b>${money(x.p)}</b>${sv?`<br>מחיר רגיל באותה חנות: ${money(x.r)}`:""}<br>החנות מאשרת מלאי ומשלוח לפני תשלום</div>
  <div class="src">מקור: אתר החנות (${x.s}) · נבדק ${DATE}</div>
  <a class="storeBtn" href="${x.u}" target="_blank" rel="noopener">לפרטי הכלי בחנות ↗</a>
- <div class="row"><button type="button" data-add="${i}" aria-pressed="${cart.includes(x)}" class="${cart.includes(x)?'added':''}" onclick="add(${i})">${cart.includes(x)?'נוסף לבקשה ✓':'הוספה לבקשה'}</button><button type="button" data-watch="${i}" aria-pressed="${watch.includes(x)}" class="${watch.includes(x)?'watching':'ghost'}" onclick="watchIt(${i})">${watch.includes(x)?'במעקב מחיר ✓':'מעקב מחיר'}</button></div></article>`}).join("")||`<p>החיפוש הבא יביא תוצאות נוספות. נסו מותג או קטגוריה אחרת. <button type="button" onclick="clearFilters()">הצגת כל הכלים בקטגוריה</button></p>`;
+ <div class="row"><button type="button" data-add="${i}" aria-pressed="${cart.includes(x)}" class="${cart.includes(x)?'added':''}" onclick="add(${i})">${cart.includes(x)?'נוסף לבקשה ✓':'הוספה לבקשה'}</button><button type="button" data-watch="${i}" aria-pressed="${watch.includes(x)}" class="${watch.includes(x)?'watching':'ghost'}" onclick="watchIt(${i})">${watch.includes(x)?'במעקב מחיר ✓':'מעקב מחיר'}</button></div></article>`}).join("")||`<p>נסו מותג אחר, ותמצאו כלים נוספים. <button type="button" onclick="clearFilters()">הצגת כל הכלים בקטגוריה</button></p>`;
 }
 function imgFallback(el){
  if(!el.dataset.proxy&&/^https?:/.test(el.src)){el.dataset.proxy="1";el.src="https://images.weserv.nl/?url="+encodeURIComponent(el.src);return}
@@ -423,12 +423,10 @@ function links(){
  workWa.href="https://wa.me/?text="+encodeURIComponent(wm);
  workMail.href="mailto:?subject="+encodeURIComponent("שיתוף עבודה במחיר הכלי")+"&body="+encodeURIComponent(wm);
 }
-q.oninput=render;
 brand.onchange=()=>{render();toast(brand.value?"מציגים כלי "+brand.value:"מציגים את כל המותגים")};
 sort.onchange=()=>{render();toast(sort.value==="low"?"ממוין לפי מחיר נמוך":sort.value==="high"?"ממוין לפי מחיר גבוה":"ממוין לפי חיסכון גבוה")};
-cat.onchange=()=>openCategory(cat.value);
 document.querySelectorAll('#videoForm input,#workForm input,#workForm textarea,#storeForm input,#storeForm textarea,#orderForm input').forEach(e=>{e.oninput=()=>{e.classList.remove('bad');links()};e.onchange=links});
-function clearFilters(){q.value="";brand.value="";render();toast("מציגים את כל הכלים בקטגוריה");document.getElementById('grid').scrollIntoView({behavior:'smooth'})}
+function clearFilters(){currentQuery="";brand.value="";render();toast(currentCat?"מציגים את כל הכלים בקטגוריית "+currentCat:"מציגים את כל הכלים");document.getElementById('grid').scrollIntoView({behavior:'smooth'})}
 function markBad(el,msg){toast(msg);el.classList.add('bad');el.scrollIntoView({behavior:'smooth',block:'center'});setTimeout(()=>el.focus({preventScroll:true}),350);return false}
 function validateForm(kind){
  links();
@@ -456,16 +454,14 @@ function renderCategories(){
  document.getElementById('categories').innerHTML=cats().map(c=>{let x=P.find(y=>y.c===c);let n=P.filter(y=>y.c===c).length;
   return `<button type="button" class="catBtn" style="background:${CATCOLORS[c]||'#005691'}" onclick="openCategory('${c}')"><img src="${x.img}" alt="${c}" loading="lazy" referrerpolicy="no-referrer" onerror="imgFallback(this)">${c}<small>${n===1?"כלי אחד במבצע":n+" כלים במבצע"}</small></button>`}).join("")
   +`<button type="button" class="catBtn" style="background:linear-gradient(135deg,#101418,#005691)" onclick="openCategory('')"><img src="${P[P.length-1].img}" alt="כל הקטגוריות" loading="lazy" referrerpolicy="no-referrer" onerror="imgFallback(this)">כל הקטגוריות<small>${P.length} כלים במבצע</small></button>`;
- document.getElementById('chips').innerHTML=[["","כל הקטגוריות"],...cats().map(c=>[c,c])].map(([v,n])=>
-  `<button type="button" class="chip ${cat.value===v?'on':''}" style="background:${CATCOLORS[v]||'#101418'}" onclick="openCategory('${v}')">${n}</button>`).join("");
 }
 function renderGallery(){
  document.getElementById('gallery').innerHTML=P.map((x,i)=>`<article class="gcard" onclick="openProduct(${i})" onkeydown="if(event.key==='Enter'||event.key===' '){event.preventDefault();openProduct(${i})}" role="button" tabindex="0" aria-label="למבצע: ${x.n}"><img src="${x.img}" alt="${x.n}" loading="lazy" referrerpolicy="no-referrer" onerror="imgFallback(this)"><h3>${x.n}</h3><span style="color:${CATCOLORS[x.c]||'#005691'}">${x.c}</span><small>לפרטי המבצע ←</small></article>`).join("");
 }
 function openCategory(c){
- cat.value=c; q.value=""; brand.value="";
+ currentCat=c; currentQuery=""; brand.value="";
  let n=c?P.filter(x=>x.c===c).length:P.length;
- document.getElementById('dealIntro').textContent=n+" "+(n===1?"כלי":"כלים")+" עם המחיר הטוב ביותר שמצאנו, החיסכון והחנות. נבדק "+DATE+". חפשו, סננו לפי מותג, והוסיפו לבקשה.";
+ document.getElementById('dealIntro').textContent=n+" "+(n===1?"כלי":"כלים")+" עם המחיר הטוב ביותר שמצאנו, החיסכון והחנות. נבדק "+DATE+". סננו לפי מותג, מיינו, והוסיפו לבקשה.";
  document.getElementById('home').style.display='none';
  document.getElementById('deals').style.display='block';
  document.getElementById('dealTitle').textContent=c?("מבצעי "+c):"כל המבצעים";
@@ -474,11 +470,23 @@ function openCategory(c){
 }
 function openProduct(i){
  openCategory(P[i].c);
- q.value=P[i].n; render();
- document.getElementById('dealIntro').textContent="מציגים את הכלי שבחרתם מתוך מבצעי "+P[i].c+". נבדק "+DATE+". ניקוי החיפוש מציג את כל מבצעי "+P[i].c+".";
+ currentQuery=P[i].n; render();
+ document.getElementById('dealIntro').textContent="מציגים את הכלי שבחרתם מתוך מבצעי "+P[i].c+". נבדק "+DATE+". הכפתור למטה מציג את כל מבצעי "+P[i].c+".";
+}
+function openSearch(){
+ let query=document.getElementById('q').value.trim();
+ if(!query){toast("כותבים שם כלי או מותג, ולוחצים חיפוש");document.getElementById('q').focus();return false}
+ currentCat=""; currentQuery=query; brand.value="";
+ document.getElementById('home').style.display='none';
+ document.getElementById('deals').style.display='block';
+ document.getElementById('dealTitle').textContent="תוצאות חיפוש";
+ document.getElementById('dealIntro').textContent="כל הכלים שמתאימים לחיפוש שלכם, עם המחיר הטוב ביותר שמצאנו. נבדק "+DATE+".";
+ render();
+ let d=document.getElementById('deals');d.scrollIntoView({behavior:'smooth'});d.classList.remove('flash');void d.offsetWidth;d.classList.add('flash');
+ return false;
 }
 function backHome(){
- q.value=""; brand.value=""; cat.value=""; renderCategories(); render();
+ document.getElementById('q').value=""; brand.value=""; currentCat=""; currentQuery=""; renderCategories(); render();
  document.getElementById('deals').style.display='none';
  document.getElementById('home').style.display='block';
  let c=document.getElementById('categories');c.scrollIntoView({behavior:'smooth'});flashEl(c);
